@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Spaanse lessen – Leerjaar 2 (Reporteros)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #1b4965;
+      color: #fff;
+      padding: 18px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .hero {
+      padding: 28px 18px;
+      background: #edf2fb;
+      text-align: center;
+      border-bottom: 1px solid #dde3f0;
+    }
+
+    .hero h2 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 10px;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: #1b4965;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      filter: brightness(0.9);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 15px 60px;
+    }
+
+    section {
+      background: #ffffff;
+      padding: 18px 16px;
+      margin-bottom: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+      border: 1px solid #e1e4f0;
+    }
+
+    section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    section h3 {
+      font-size: 1.2rem;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    ul {
+      margin-left: 18px;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      background: #fff3cd;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .card {
+      border-radius: 10px;
+      padding: 10px 10px;
+      background: #f8f9ff;
+      border: 1px solid #e1e4f0;
+      font-size: 0.95rem;
+    }
+
+    .card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .examples span.es {
+      font-weight: 600;
+    }
+
+    .examples span.nl {
+      opacity: 0.9;
+      font-size: 0.9rem;
+    }
+
+    .examples p {
+      margin-bottom: 3px;
+    }
+
+    .small-note {
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* Oefeningen */
+    .exercise-block {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f8f9fb;
+      border: 1px solid #d9deeb;
+    }
+
+    .exercise-block h3 {
+      margin-top: 0;
+    }
+
+    .input-ex {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .input-ex input,
+    .input-ex select {
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid #aeb5d1;
+      font-size: 0.9rem;
+      min-width: 90px;
+    }
+
+    .result {
+      margin-top: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .quiz-options label {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+      .hero h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Spaanse lessen – Leerjaar 2</h1>
+    <p>Gebaseerd op <b>Reporteros</b></p>
+    <nav>
+      <a href="#ir">ir + a</a>
+      <a href="#gustar">gustar</a>
+      <a href="#ser">ser</a>
+      <a href="#hay-estar">hay & estar (plaats)</a>
+      <a href="#ser-estar">ser vs estar</a>
+      <a href="#cantidad">hoeveelheden</a>
+      <a href="#oefeningen">oefeningen</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>¡Vamos con la gramática de 2º!</h2>
+    <p>
+      Op deze pagina kun je de belangrijkste onderwerpen voor leerjaar 2 herhalen:
+      <span class="highlight">ir + a</span>, <span class="highlight">gustar</span>, 
+      <span class="highlight">ser</span>, <span class="highlight">hay / estar</span>,
+      <span class="highlight">ser y estar</span> en de bijwoorden van hoeveelheid.
+    </p>
+    <button class="btn" onclick="document.getElementById('ir').scrollIntoView({behavior:'smooth'})">
+      Start bij ir + a
+    </button>
+  </div>
+
+  <main>
+    <!-- ===================== IR + A ===================== -->
+    <section id="ir">
+      <h2>ir + a</h2>
+      <p>
+        Het werkwoord <span class="highlight">ir</span> betekent <b>gaan</b>.  
+        In combinatie met <span class="highlight">a</span> gebruik je het voor:
+      </p>
+      <ul>
+        <li><b>beweging naar een plaats</b>: ir a + plaats</li>
+        <li><b>nabije toekomst</b> (zoals "gaan + hele werkwoord" in het Nederlands): ir a + infinitief</li>
+      </ul>
+
+      <div class="two-columns">
+        <div class="card">
+          <h4>Vervoeging – presente</h4>
+          <ul>
+            <li>yo <b>voy</b> – ik ga</li>
+            <li>tú <b>vas</b> – jij gaat</li>
+            <li>él/ella/usted <b>va</b> – hij/zij/u gaat</li>
+            <li>nosotros/as <b>vamos</b> – wij gaan</li>
+            <li>vosotros/as <b>vais</b> – jullie gaan</li>
+            <li>ellos/ellas/ustedes <b>van</b> – zij / u (mv.) gaan</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Voorbeelden</h4>
+          <div class="examples">
+            <p><span class="es">Voy a casa.</span> – <span class="nl">Ik ga naar huis.</span></p>
+            <p><span class="es">Vamos al parque.</span> – <span class="nl">Wij gaan naar het park.</span></p>
+            <p><span class="es">Voy a estudiar.</span> – <span class="nl">Ik ga studeren.</span></p>
+            <p><span class="es">Mañana vamos a ver una película.</span> – <span class="nl">Morgen gaan we een film kijken.</span></p>
+          </div>
+          <p class="small-note">
+            Let op: <b>a + el</b> → <b>al</b> (naar de).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== GUSTAR ===================== -->
+    <section id="gustar">
+      <h2>gustar</h2>
+      <p>
+        <span class="highlight">Gustar</span> betekent letterlijk: <b>bevallen</b>.  
+        In het Spaans zeg je niet "ik houd van X", maar "X bevalt mij":
+      </p>
+      <p>
+        <b>me gusta</b> – het bevalt mij → ik vind het leuk / ik houd van ...
+      </p>
+
+      <div class="two-columns">
+        <div class="card">
+          <h4>Structuur</h4>
+          <ul>
+            <li><b>me gusta</b> – ik vind ... leuk</li>
+            <li><b>te gusta</b> – jij vindt ... leuk</li>
+            <li><b>le gusta</b> – hij/zij/u vindt ... leuk</li>
+            <li><b>nos gusta</b> – wij vinden ... leuk</li>
+            <li><b>os gusta</b> – jullie vinden ... leuk</li>
+            <li><b>les gusta</b> – zij / u (mv.) vinden ... leuk</li>
+          </ul>
+          <p class="small-note">
+            <b>gusta</b> → 1 ding of een hele werkwoordsvorm (infinitief).  
+            <b>gustan</b> → meervoud (twee of meer dingen).
+          </p>
+        </div>
+
+        <div class="card">
+          <h4>Voorbeelden</h4>
+          <div class="examples">
+            <p><span class="es">Me gusta la música.</span> – <span class="nl">Ik houd van muziek.</span></p>
+            <p><span class="es">Nos gustan los animales.</span> – <span class="nl">Wij houden van dieren.</span></p>
+            <p><span class="es">¿Te gusta el deporte?</span> – <span class="nl">Houd jij van sport?</span></p>
+            <p><span class="es">Me gusta leer.</span> – <span class="nl">Ik houd van lezen.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SER ===================== -->
+    <section id="ser">
+      <h2>ser</h2>
+      <p>
+        Het werkwoord <span class="highlight">ser</span> betekent <b>zijn</b>, en gebruik je voor:
+      </p>
+      <ul>
+        <li>beroep: <span class="es">Mi padre es médico.</span></li>
+        <li>nationaliteit / afkomst: <span class="es">Somos holandeses.</span></li>
+        <li>eigenschappen: <span class="es">La casa es grande.</span></li>
+        <li>tijd en datum: <span class="es">Es lunes.</span></li>
+      </ul>
+
+      <div class="two-columns">
+        <div class="card">
+          <h4>Vervoeging – presente</h4>
+          <ul>
+            <li>yo <b>soy</b></li>
+            <li>tú <b>eres</b></li>
+            <li>él/ella/usted <b>es</b></li>
+            <li>nosotros/as <b>somos</b></li>
+            <li>vosotros/as <b>sois</b></li>
+            <li>ellos/ellas/ustedes <b>son</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Voorbeelden in zinnen</h4>
+          <div class="examples">
+            <p><span class="es">Soy estudiante.</span> – <span class="nl">Ik ben leerling.</span></p>
+            <p><span class="es">Ella es simpática.</span> – <span class="nl">Zij is aardig.</span></p>
+            <p><span class="es">Somos de Ámsterdam.</span> – <span class="nl">Wij komen uit Amsterdam.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HAY & ESTAR (PLAATS) ===================== -->
+    <section id="hay-estar">
+      <h2>hay & estar (plaats)</h2>
+      <p>
+        Zowel <span class="highlight">hay</span> als <span class="highlight">estar</span> kunnen met plaats te maken hebben, maar ze betekenen niet hetzelfde.
+      </p>
+
+      <div class="two-columns">
+        <div class="card">
+          <h4>hay</h4>
+          <p><b>hay</b> = er is / er zijn (bestaan)</p>
+          <ul>
+            <li>Onbepaald: <b>un/una/unos/unas</b></li>
+            <li>Met hoeveelheden: veel, weinig, een paar, etc.</li>
+          </ul>
+          <div class="examples">
+            <p><span class="es">En mi barrio hay un parque.</span> – <span class="nl">In mijn wijk is er een park.</span></p>
+            <p><span class="es">En la clase hay muchos alumnos.</span> – <span class="nl">In de klas zijn veel leerlingen.</span></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>estar (plaats)</h4>
+          <p><b>estar</b> + plaats = ergens zijn, zich bevinden.</p>
+          <ul>
+            <li>Met lidwoord: <b>el/la/los/las</b></li>
+            <li>Met namen: mi casa, el instituto, etc.</li>
+          </ul>
+          <div class="examples">
+            <p><span class="es">El parque está cerca de mi casa.</span> – <span class="nl">Het park is dicht bij mijn huis.</span></p>
+            <p><span class="es">Mi instituto está en el centro.</span> – <span class="nl">Mijn school ligt in het centrum.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SER VS ESTAR ===================== -->
+    <section id="ser-estar">
+      <h2>ser vs estar</h2>
+      <p>
+        In het Nederlands is het allebei gewoon <b>zijn</b>. In het Spaans moet je kiezen:
+        <span class="highlight">ser</span> of <span class="highlight">estar</span>.
+      </p>
+
+      <div class="two-columns">
+        <div class="card">
+          <h4>ser – wat ben je?</h4>
+          <ul>
+            <li>Eigenschap</li>
+            <li>Nationaliteit</li>
+            <li>Beroep</li>
+            <li>Karakter</li>
+          </ul>
+          <div class="examples">
+            <p><span class="es">Juan es alto.</span> – <span class="nl">Juan is lang.</span></p>
+            <p><span class="es">Somos españoles.</span> – <span class="nl">We zijn Spaans.</span></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>estar – hoe / waar ben je?</h4>
+          <ul>
+            <li>Plaats</li>
+            <li>Tijdelijke toestand / gevoel</li>
+          </ul>
+          <div class="examples">
+            <p><span class="es">Estoy cansado.</span> – <span class="nl">Ik ben moe.</span></p>
+            <p><span class="es">Estamos en casa.</span> – <span class="nl">We zijn thuis.</span></p>
+          </div>
+          <p class="small-note">
+            Ezelsbrug: <b>ser</b> = wat/wie je bent, <b>estar</b> = waar/hoe je bent.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOEVEELHEDEN ===================== -->
+    <section id="cantidad">
+      <h2>Hoeveelheden: demasiado, poco, mucho, bastante, muy</h2>
+      <p>
+        In Reporteros komen verschillende woorden voor hoeveelheid en intensiteit voor.
+        Dit zijn de belangrijkste:
+      </p>
+
+      <div class="two-columns">
+        <div class="card">
+          <h4>Met zelfstandige naamwoorden</h4>
+          <ul>
+            <li><b>demasiado/-a/-os/-as</b> – te veel</li>
+            <li><b>poco/-a/-os/-as</b> – weinig / weinig(e)</li>
+            <li><b>mucho/-a/-os/-as</b> – veel</li>
+            <li><b>bastante/-s</b> – genoeg / behoorlijk veel</li>
+          </ul>
+          <div class="examples">
+            <p><span class="es">Tengo demasiados deberes.</span> – <span class="nl">Ik heb te veel huiswerk.</span></p>
+            <p><span class="es">Hay poca comida.</span> – <span class="nl">Er is weinig eten.</span></p>
+            <p><span class="es">En mi clase hay muchos alumnos.</span> – <span class="nl">Er zijn veel leerlingen in mijn klas.</span></p>
+            <p><span class="es">Tengo bastantes amigos.</span> – <span class="nl">Ik heb best veel vrienden.</span></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4>Met bijvoeglijke naamwoorden / bijwoorden</h4>
+          <p>
+            <b>muy</b> = heel / erg  
+            Gebruik je voor bijvoeglijke naamwoorden (groot, klein) en bijwoorden (snel, langzaam).
+          </p>
+          <div class="examples">
+            <p><span class="es">La película es muy interesante.</span> – <span class="nl">De film is erg interessant.</span></p>
+            <p><span class="es">Estoy muy cansado.</span> – <span class="nl">Ik ben heel moe.</span></p>
+          </div>
+          <p class="small-note">
+            Let op: <b>mucho</b> = veel (zelfstandig naamwoord),  
+            <b>muy</b> = heel/erg (bijvoeglijk naamwoord of bijwoord).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OEFENINGEN ===================== -->
+    <section id="oefeningen">
+      <h2>Oefeningen leerjaar 2</h2>
+
+      <!-- Oefening 1 – ir + a -->
+      <div class="exercise-block">
+        <h3>Oefening 1 – ir + a</h3>
+        <p>Vul de juiste vorm van <b>ir</b> in (voy, vas, va, vamos, vais, van).</p>
+
+        <div class="input-ex">
+          1) Yo ______ al instituto.  
+          <input type="text" id="ir1" placeholder="..." />
+        </div>
+        <div class="input-ex">
+          2) Nosotros ______ a casa después de clase.  
+          <input type="text" id="ir2" placeholder="..." />
+        </div>
+        <div class="input-ex">
+          3) ¿Tú ______ al parque esta tarde?  
+          <input type="text" id="ir3" placeholder="..." />
+        </div>
+
+        <button class="btn" onclick="checkIr()">Nakijken</button>
+        <div id="ir-result" class="result"></div>
+      </div>
+
+      <!-- Oefening 2 – gustar -->
+      <div class="exercise-block">
+        <h3>Oefening 2 – gustar</h3>
+        <p>Vul de juiste combinatie in (me/te/le/nos/os/les + gusta/gustan).</p>
+
+        <div class="input-ex">
+          1) A mí ______ ______ la música.  
+          <input type="text" id="gus1" placeholder="..." />
+        </div>
+        <div class="input-ex">
+          2) A nosotros ______ ______ los videojuegos.  
+          <input type="text" id="gus2" placeholder="..." />
+        </div>
+        <div class="input-ex">
+          3) A ella ______ ______ leer libros.  
+          <input type="text" id="gus3" placeholder="..." />
+        </div>
+
+        <button class="btn" onclick="checkGustar()">Nakijken</button>
+        <div id="gus-result" class="result"></div>
+      </div>
+
+      <!-- Oefening 3 – ser of estar -->
+      <div class="exercise-block">
+        <h3>Oefening 3 – ser of estar?</h3>
+        <p>Kies het juiste werkwoord.</p>
+
+        <form id="ser-estar-quiz">
+          <div class="input-ex">
+            1) Juan ______ alto. (eigenschap)  
+            <div class="quiz-options">
+              <label><input type="radio" name="se1" value="ser" /> ser</label>
+              <label><input type="radio" name="se1" value="estar" /> estar</label>
+            </div>
+          </div>
+
+          <div class="input-ex">
+            2) Hoy ______ cansado. (toestand)  
+            <div class="quiz-options">
+              <label><input type="radio" name="se2" value="ser" /> ser</label>
+              <label><input type="radio" name="se2" value="estar" /> estar</label>
+            </div>
+          </div>
+
+          <div class="input-ex">
+            3) Nosotros ______ en la biblioteca. (plaats)  
+            <div class="quiz-options">
+              <label><input type="radio" name="se3" value="ser" /> ser</label>
+              <label><input type="radio" name="se3" value="estar" /> estar</label>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Nakijken</button>
+        </form>
+
+        <div id="se-result" class="result"></div>
+      </div>
+
+      <!-- Oefening 4 – hay of estar -->
+      <div class="exercise-block">
+        <h3>Oefening 4 – hay of estar?</h3>
+        <p>Kies de juiste vorm: <b>hay</b> of <b>está / están</b>.</p>
+
+        <form id="hay-quiz">
+          <div class="input-ex">
+            1) En mi habitación ______ un escritorio.  
+            <select id="hay1">
+              <option value=""></option>
+              <option value="hay">hay</option>
+              <option value="esta">está</option>
+            </select>
+          </div>
+
+          <div class="input-ex">
+            2) El escritorio ______ al lado de la ventana.  
+            <select id="hay2">
+              <option value=""></option>
+              <option value="hay">hay</option>
+              <option value="esta">está</option>
+            </select>
+          </div>
+
+          <div class="input-ex">
+            3) En la calle ______ muchos coches.  
+            <select id="hay3">
+              <option value=""></option>
+              <option value="hay">hay</option>
+              <option value="estan">están</option>
+            </select>
+          </div>
+
+          <button class="btn" type="submit">Nakijken</button>
+        </form>
+
+        <div id="hay-result" class="result"></div>
+      </div>
+
+      <!-- Oefening 5 – hoeveelheden -->
+      <div class="exercise-block">
+        <h3>Oefening 5 – Hoeveelheden</h3>
+        <p>Kies het juiste woord: <b>demasiado, poco, mucho, bastante, muy</b>.</p>
+
+        <form id="cant-quiz">
+          <div class="input-ex">
+            1) Tengo ______ deberes, no tengo tiempo. (te veel)  
+            <select id="ca1">
+              <option value=""></option>
+              <option value="demasiado">demasiado</option>
+              <option value="poco">poco</option>
+              <option value="mucho">mucho</option>
+              <option value="bastante">bastante</option>
+              <option value="muy">muy</option>
+            </select>
+          </div>
+
+          <div class="input-ex">
+            2) Hay ______ ruido en la calle, casi niks. (weinig)  
+            <select id="ca2">
+              <option value=""></option>
+              <option value="demasiado">demasiado</option>
+              <option value="poco">poco</option>
+              <option value="mucho">mucho</option>
+              <option value="bastante">bastante</option>
+              <option value="muy">muy</option>
+            </select>
+          </div>
+
+          <div class="input-ex">
+            3) La película es ______ interesante. (heel)  
+            <select id="ca3">
+              <option value=""></option>
+              <option value="demasiado">demasiado</option>
+              <option value="poco">poco</option>
+              <option value="mucho">mucho</option>
+              <option value="bastante">bastante</option>
+              <option value="muy">muy</option>
+            </select>
+          </div>
+
+          <div class="input-ex">
+            4) Tengo ______ amigos, no veel maar genoeg. (genoeg / best veel)  
+            <select id="ca4">
+              <option value=""></option>
+              <option value="demasiado">demasiado</option>
+              <option value="poco">poco</option>
+              <option value="mucho">mucho</option>
+              <option value="bastante">bastante</option>
+              <option value="muy">muy</option>
+            </select>
+          </div>
+
+          <button class="btn" type="submit">Nakijken</button>
+        </form>
+
+        <div id="ca-result" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Spaanse lessen – Leerjaar 2
+  </footer>
+
+  <script>
+    // Jaar in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Helper: accenten negeren
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    // Oefening 1 – ir + a
+    function checkIr() {
+      var r1 = normalize(document.getElementById("ir1").value.trim());
+      var r2 = normalize(document.getElementById("ir2").value.trim());
+      var r3 = normalize(document.getElementById("ir3").value.trim());
+
+      var score = 0;
+      if (r1 === "voy") score++;
+      if (r2 === "vamos") score++;
+      if (r3 === "vas") score++;
+
+      document.getElementById("ir-result").textContent =
+        "Je hebt " + score + " van de 3 goed. Antwoorden: voy, vamos, vas.";
+    }
+
+    // Oefening 2 – gustar
+    function checkGustar() {
+      var g1 = normalize(document.getElementById("gus1").value.trim());
+      var g2 = normalize(document.getElementById("gus2").value.trim());
+      var g3 = normalize(document.getElementById("gus3").value.trim());
+
+      var score = 0;
+      if (g1 === "me gusta") score++;
+      if (g2 === "nos gustan") score++;
+      if (g3 === "le gusta") score++;
+
+      document.getElementById("gus-result").textContent =
+        "Je hebt " + score + " van de 3 goed. Voorbeelden: A mí me gusta..., A nosotros nos gustan..., A ella le gusta...";
+    }
+
+    // Oefening 3 – ser of estar
+    document.getElementById("ser-estar-quiz").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var correct = { se1: "ser", se2: "estar", se3: "estar" };
+      var score = 0;
+
+      Object.keys(correct).forEach(function (q) {
+        var sel = document.querySelector('input[name="' + q + '"]:checked');
+        if (sel && sel.value === correct[q]) score++;
+      });
+
+      document.getElementById("se-result").textContent =
+        "Je hebt " + score + " van de 3 goed. (ser, estar, estar).";
+    });
+
+    // Oefening 4 – hay of estar
+    document.getElementById("hay-quiz").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var r1 = document.getElementById("hay1").value;
+      var r2 = document.getElementById("hay2").value;
+      var r3 = document.getElementById("hay3").value;
+
+      var score = 0;
+      if (r1 === "hay") score++;
+      if (r2 === "esta") score++;
+      if (r3 === "hay") score++;
+
+      document.getElementById("hay-result").textContent =
+        "Je hebt " + score + " van de 3 goed. Antwoorden: hay, está, hay.";
+    });
+
+    // Oefening 5 – hoeveelheden
+    document.getElementById("cant-quiz").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var c1 = document.getElementById("ca1").value;
+      var c2 = document.getElementById("ca2").value;
+      var c3 = document.getElementById("ca3").value;
+      var c4 = document.getElementById("ca4").value;
+
+      var score = 0;
+      if (c1 === "demasiado") score++;
+      if (c2 === "poco") score++;
+      if (c3 === "muy") score++;
+      if (c4 === "bastante") score++;
+
+      document.getElementById("ca-result").textContent =
+        "Je hebt " + score + " van de 4 goed. Antwoorden: demasiado, poco, muy, bastante.";
+    });
+  </script>
+</body>
+</html>
